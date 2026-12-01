@@ -1,6 +1,6 @@
 ---
 title: Marketo Engage MCP 서버
-description: Marketo Engage MCP 서버를 사용하여 AI 도우미를 Marketo에 연결하는 방법에 대해 알아봅니다. Marketo 자격 증명으로 Cloud Desktop, Cursor, Cloud Code 또는 VS 코드를 구성합니다.
+description: AI 어시스턴트를 Marketo Engage MCP 서버에 연결하고 클라이언트 자격 증명을 구성하는 방법에 대해 알아봅니다.
 exl-id: ab446e56-6250-4af5-b03e-162991d09a5c
 autotag-review: '2026-06-02T13:31:15.329Z'
 TQID: 'https://experienceleague.adobe.com/PJJm7yv8HmbwMB2fsnfDCXs8zprDJK5Q5z2uiiCJRZI'
@@ -34,15 +34,15 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 1cdb28422994b772a0fa430e213facaf26817952
+source-git-commit: bb542198749449d8e6b3281e76c8624ad488141c
 workflow-type: tm+mt
-source-wordcount: '2556'
+source-wordcount: '2485'
 ht-degree: 0%
 ---
 
 # [!DNL Marketo Engage] MCP 서버
 
-모델 컨텍스트 프로토콜(MCP)은 AI 도구를 외부 서비스에 연결하는 개방형 표준이다. [!DNL Marketo] MCP 서버가 AI 도우미를 [!DNL Marketo]에 연결합니다. 자산 관리, 리드 데이터 및 캠페인 자동화 전반의 운영을 지원합니다. 예외 및 가용성 요구 사항에 대해서는 [지원되는 MCP 작업](mcp-server-operations.md)을 참조하십시오.
+모델 컨텍스트 프로토콜(MCP)은 AI 도구를 외부 서비스에 연결하는 개방형 표준이다. [!DNL Marketo Engage] MCP 서버가 AI 도우미를 [!DNL Marketo]에 연결합니다. 이 페이지에서는 연결을 구성하고 확인할 수 있습니다. 도구 검색, 가용성 요구 사항 및 마케팅 프롬프트 예제는 [MCP 작업 및 프롬프트 예제](mcp-server-operations.md)를 참조하십시오.
 
 AI 도구가 MCP 서버를 호출하면 서버는 해당 요청의 자격 증명을 사용하여 해당 REST API 호출을 실행합니다. 서버측 소프트웨어를 설치, 배포 또는 실행할 필요가 없습니다.
 
@@ -54,17 +54,22 @@ Marketo AI 및 Marketo Engage MCP 서버로 데이터를 처리하는 방법에 
 >MCP 클라이언트 또는 서버를 Adobe 제품에 연결하는 것은 고객이 선택한 구성이며 고객은 MCP 통합의 보안 및 적합성을 평가할 책임이 있습니다. Adobe은 잘못된 구성, MCP 오용, 서드파티 구현의 취약점 또는 MCP 지원 워크플로우를 통해 수행된 의도하지 않은 작업으로 인해 발생하는 문제에 대해 책임을 지지 않습니다.
 >위험을 줄이기 위해 Adobe에서는 생산적인 사용을 시작하기 전에 샌드박스 환경에서 통합을 테스트하고, 이를 확인하거나 의존하기 전에 모든 MCP에서 시작한 작업과 응답을 주의 깊게 검토하고 확인하는 것을 권장합니다.
 
-## MCP 기본 사항
+## 사용 사례
 
->MCP를 AI 애플리케이션용 USB-C 포트와 같이 생각해 보십시오. USB-C는 장치를 다양한 주변 장치와 액세서리에 연결하는 표준화된 방법을 제공하며, MCP는 AI 모델을 데이터 소스 및 도구에 연결하는 표준화된 방법을 제공합니다. — [모델 컨텍스트 프로토콜](https://modelcontextprotocol.io/docs/getting-started/intro){target="_blank"}
+역할에 대한 프롬프트를 찾으려면 [성향별 프롬프트 예제](mcp-server-operations.md#prompt-examples)를 참조하십시오.
 
-MCP는 AI 도구가 여러 외부 서비스에 동시에 연결되도록 한다. 예를 들어 AI 비서는 다음을 수행할 수 있습니다.
+서버에서 [!DNL Marketo]개의 데이터 및 작업에 대한 액세스를 제공합니다. AI 비서는 반환된 데이터를 사용하여 결과를 분석하거나 워크플로우를 조정합니다. 해당 예는 다음과 같습니다.
 
-* AI 지원 문서 생성을 위해 워드 프로세서에 연결
-* 빌드 시각화를 위해 Blender와 같은 애니메이션 도구에 연결합니다
-* 비디오 편집을 위해 Adobe After Effects에 연결
+| 역할 | 목표 | 예제 워크플로우 |
+| ---- | ---- | ---------------- |
+| 마케팅 사용자 | 인스턴스 이해 | 프로그램, 폴더, 채널 및 잠재 고객의 기록된 활동을 검사합니다. |
+| 마케팅 사용자 | 성능 분석 | 정의된 보고 기간에 이메일 참여를 비교하고 다운로드 가능한 보고서를 준비합니다. |
+| 마케팅 사용자 | 마케팅 자산 준비 | 프로그램을 만들거나, 대상자를 만들거나, 검토할 등록 양식을 준비하십시오. |
+| 관리자 | 공유 에셋 관리 | 프로그램 태그, 지역 프로그램 사본 및 여러 캠페인에서 사용하는 스마트 목록을 검토한 다음 변경합니다. |
+| Developer | 캠페인 구성 업데이트 | 스마트 목록 규칙 또는 캠페인 흐름 설정을 검사하고 승인된 변경 사항을 적용합니다. |
+| 관리자 또는 개발자 | 시스템 간 데이터 결합 | 마케팅 활동을 CRM 결과와 비교하거나 승인된 [!DNL Slack] 대상에 대한 잠재 고객 요약을 준비합니다. |
 
-모든 애플리케이션은 AI 도구에 데이터와 작업을 노출하기 위해 MCP를 구현할 수 있습니다.
+CRM 액세스, [!DNL Slack] 메시징 및 파일 생성에는 AI 도우미에 별도의 도구와 권한이 필요합니다. [!DNL Marketo] MCP 서버에서 제공하는 기능이 아닙니다. 워크플로우를 시도하기 전에 사용 가능한 도구를 검색하고 변경 사항 및 데이터 공유 대상을 승인하기 전에 검토하십시오.
 
 ## [!DNL Marketo Engage] MCP가 수행하는 작업과 수행하지 않는 작업
 
@@ -86,12 +91,14 @@ MCP의 범위를 이해하면 AI 도구를 연결하기 전에 기대치를 설�
 * 자격 증명, 요청 데이터 또는 요청 간 세션 상태 저장 또는 유지
 * 서버 측 소프트웨어를 설치, 배포 또는 관리해야 함
 
-MCP는 API 사용에 따라 잠재적으로 민감한 필드를 포함한 데이터를 전송할 수 있지만 B2B 데이터는 고객 비즈니스 데이터를 포함하며 PII 데이터를 포함하지 않습니다.
+MCP 요청 및 응답에는 리드 수준 데이터와 개인 정보가 포함될 수 있습니다. 데이터를 내보내거나 다른 서비스와 공유하기 전에 작업에 필요한 필드만 요청하고 조직의 정책을 따르십시오.
 
-## 사전 요구 사항
+## 필요 조건
 
 * REST API 액세스가 활성화된 [!DNL Marketo] 인스턴스
+* Munchkin 계정 ID에 대해 MCP 액세스가 활성화됨
 * [!DNL Marketo] LaunchPoint에서 API 자격 증명을 만드는 관리자 액세스
+* 확장 가능한 HTTP 및 사용자 지정 요청 헤더 또는 아래에 설명된 클라우드 데스크톱 브리지를 지원하는 MCP 호환 AI 클라이언트
 * MCP 서버 URL에 대한 네트워크 액세스: `https://marketo-mcp.adobe.io/mcp`
 
 ## Marketo 자격 증명 가져오기
@@ -178,7 +185,7 @@ MCP는 API 사용에 따라 잠재적으로 민감한 필드를 포함한 데이
 }
 ```
 
-Cursor에서 **[!UICONTROL Customize]**&#x200B;을(를) 열고 서버가 켜져 있는지 확인합니다. 자세한 내용은 [커서 MCP 구성](https://cursor.com/docs/context/mcp){target="_blank"}을 참조하세요.
+클라이언트의 MCP 설정에서 서버가 켜져 있는지 확인합니다. 자세한 내용은 [커서 MCP 구성](https://cursor.com/docs/context/mcp){target="_blank"}을 참조하세요.
 
 >[!TAB 코드 CLI]
 
@@ -195,6 +202,8 @@ claude mcp add --transport http marketo \
 ```
 
 이 명령은 현재 프로젝트에 대한 서버와 사용자 계정을 추가합니다. 프로젝트 전체에서 사용할 수 있도록 하려면 `--scope user`을(를) 추가하십시오. 클라우드 코드에서 `/mcp`을(를) 실행하여 연결을 확인합니다. 자세한 내용은 [코드 MCP 구성](https://code.claude.com/docs/en/mcp){target="_blank"}을 참조하세요.
+
+명령은 제공된 헤더 값을 클라이언트 구성에 저장합니다.
 
 >[!TAB OpenAI 코드]
 
@@ -246,6 +255,8 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
   -H "X-Marketo-Munchkin-Id: $MARKETO_MUNCHKIN_ID"
 ```
 
+저장된 헤더 값은 환경 변수 참조가 아닌 자격 증명입니다. 구성 파일을 보호하고 버전 제어에 커밋하지 않습니다.
+
 세션을 다시 시작하고 `/mcp`을(를) 실행하여 연결을 확인하십시오. 자세한 내용은 [Gemini CLI MCP 구성](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}을 참조하십시오.
 
 >[!TAB GitHub Copilot이 포함된  VS 코드]
@@ -260,6 +271,7 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
     "marketo": {
       "type": "http",
       "url": "https://marketo-mcp.adobe.io/mcp",
+      "tools": ["*"],
       "headers": {
         "X-Marketo-Client-Id": "${MARKETO_CLIENT_ID}",
         "X-Marketo-Client-Secret": "${MARKETO_CLIENT_SECRET}",
@@ -272,15 +284,15 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
 
 VS 코드를 실행하는 환경 또는 서버에 연결하는 원격 호스트에서 세 개의 환경 변수를 설정합니다. 새 Copilot 세션을 시작하고 서버 신뢰 프롬프트를 검토합니다.
 
-안내 설치를 대신 사용하려면 **[!UICONTROL MCP: Add Server]**&#x200B;을(를) 실행하고 **[!UICONTROL HTTP (HTTP or Server-Sent Events)]**&#x200B;을(를) 선택하고 서버 URL을 입력한 다음 **[!UICONTROL Global]** > **[!UICONTROL Copilot Global]**&#x200B;을(를) 선택하십시오. 그런 다음 저장된 구성에 헤더를 추가합니다.
+가이드 설정을 대신 사용하려면 채팅 세션에서 Copilot 도구를 선택하고 **[!UICONTROL Chat: Open Customizations]**&#x200B;을(를) 실행한 다음 **[!UICONTROL MCP Servers]** > **[!UICONTROL Add Server]**&#x200B;을(를) 선택하십시오. 서버 URL을 입력하고 **[!UICONTROL Global]** > **[!UICONTROL Copilot Global]**&#x200B;을(를) 선택합니다. 그런 다음 저장된 구성에 헤더를 추가합니다.
 
-이전 버전은 **[!UICONTROL MCP: Open User Configuration]** 또는 `.vscode/mcp.json`도 지원합니다. 이러한 파일은 환경 변수에 대해 `mcpServers` 및 `${env:MARKETO_CLIENT_ID}` 구문 대신 `servers`을(를) 사용합니다. 두 형식을 혼합하지 마십시오. 자세한 내용은 [VS 코드 MCP 구성](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}을(를) 참조하십시오.
+기본 Copilot 구성은 `mcpServers` 및 `${MARKETO_CLIENT_ID}` 참조를 사용합니다. `.vscode/mcp.json`과(와) 같은 편집기 관리 파일은 별도의 `servers` 형식과 `${env:MARKETO_CLIENT_ID}` 참조를 사용합니다. Copilot 하네스는 해당 파일을 직접 읽지 않습니다. 적합한 정의만 전달할 수 있습니다. 두 형식을 혼합하지 마십시오. 자세한 내용은 [VS 코드 MCP 구성](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}을(를) 참조하십시오.
 
 >[!TAB Copilot Studio]
 
 ### 코파일럿 스튜디오
 
-MCP 도구를 추가하기 전에 에이전트에 대한 생성 오케스트레이션을 켭니다. 사용자 지정 커넥터를 사용하여 세 개의 필수 [!DNL Marketo] 헤더를 모두 정의하십시오.
+MCP 도구를 추가하기 전에 에이전트에 대한 생성 오케스트레이션을 켭니다. 사용자 지정 커넥터를 사용하여 세 개의 필수 [!DNL Marketo] 헤더를 모두 정의하십시오. MCP 온보딩 마법사의 단일 API 키 헤더가 세 가지 값을 모두 제공하지는 않습니다.
 
 에이전트의 **[!UICONTROL Tools]** 페이지에서 **[!UICONTROL Add a tool]** > **[!UICONTROL New tool]** > **[!UICONTROL Custom connector]**&#x200B;을(를) 선택합니다. Power Apps에서 사용자 지정 커넥터를 만들고 **[!UICONTROL Swagger editor]**&#x200B;을(를) 사용하여 다음 정의를 입력합니다.
 
@@ -372,78 +384,11 @@ Adobe은 [!DNL Marketo] MCP 서버를 호스팅하고 공개 URL에 노출합니
 
 연결한 후 AI 도우미에게 [!DNL Marketo] MCP 서버를 사용하여 데이터를 변경하지 않고 사용 가능한 채널을 나열하도록 요청하십시오. 도구 호출과 응답을 검사하여 요청이 의도한 서버를 사용하고 연결 또는 인증 오류 없이 데이터를 반환하는지 확인합니다.
 
-## 사용 가능한 작업
+## 사용 가능한 작업 {#available-operations}
 
-연결되면 AI 도우미에 다음 카테고리의 작업을 수행하도록 요청할 수 있습니다. 예외 및 가용성 요구 사항에 대해서는 [지원되는 MCP 작업](mcp-server-operations.md)을 참조하십시오.
+고정된 명령 목록에 의존하지 않고 연결된 도우미를 사용하여 현재 도구를 검색합니다. 검색 프롬프트 및 클라이언트 자격 증명 제한에 대해서는 [사용 가능한 작업 검색](mcp-server-operations.md#supported-operations)을 참조하십시오.
 
-### 양식
-
-양식을 검색, 생성, 복제 및 승인합니다. 필드를 추가 또는 제거하고, 필드 가시성 규칙을 구성하고, 양식이 포함된 위치를 식별합니다.
-
-프롬프트 예:
-
-* &quot;승인된 모든 양식 표시&quot;
-* &quot;연락처 양식을 Q2 Campaign 폴더로 복제&quot;
-* &quot;데모 요청 양식에 회사 필드 추가&quot;
-
-### 스마트 캠페인
-
-스마트 캠페인을 만들고, 스마트 목록 필터를 구성하고, 흐름 단계를 추가하고, 캠페인을 활성화 또는 비활성화합니다.
-
-프롬프트 예:
-
-* &quot;현재 어떤 스마트 캠페인이 활성화되어 있습니까?&quot;
-* &quot;작업 폴더에 잠재 고객 점수 업데이트라는 새 스마트 캠페인 만들기&quot;
-* &quot;환영 이메일 캠페인에서 흐름 단계 표시&quot;
-
-### 리드 및 목록
-
-이메일 주소로 리드를 찾고, 리드 레코드를 만들고, 정적 목록 멤버십을 관리합니다.
-
-프롬프트 예:
-
-* &quot;jane@example.com으로 이메일을 보내 잠재 고객 찾기&quot;
-* &quot;Q2 MQL 목록에 리드 ID 12345 추가&quot;
-* &quot;여름 이벤트 참석자라는 새 정적 목록 만들기&quot;
-
-### 프로그램
-
-프로그램 생성, 복제 및 태그 지정 유형, 채널 또는 날짜 범위별로 프로그램을 찾아봅니다.
-
-프롬프트 예:
-
-* &quot;Q4 웨비나 프로그램을 2026년 이벤트 폴더에 복제&quot;
-* &quot;캠페인 폴더에 여름 세일이라는 새 이메일 프로그램 만들기&quot;
-* &quot;웨비나로 태그가 지정된 모든 프로그램 표시&quot;
-
-### 이메일 및 스니펫
-
-이메일을 검색하고, 템플릿에서 이메일을 만들고, 콘텐츠 섹션을 업데이트하고, 재사용 가능한 스니펫을 관리합니다.
-
-프롬프트 예:
-
-* &quot;모든 초안 이메일 표시&quot;
-* &quot;시작 이메일의 헤더 섹션 업데이트&quot;
-* &quot;Holiday Promo 코드 조각을 사용하는 자산은 무엇입니까?&quot;
-
-### 인스턴스 구조
-
-[!DNL Marketo] 구성을 이해하려면 폴더, 채널, 태그 유형 및 활동 유형을 찾아보십시오.
-
-프롬프트 예:
-
-* &quot;Marketo의 모든 폴더 나열&quot;
-* &quot;사용 가능한 모든 채널 표시&quot;
-* &quot;어떤 태그 유형이 구성됩니까?&quot;
-
-### 대량 작업
-
-리드 데이터를 일괄로 내보내고 가져오기 또는 내보내기 작업 상태를 확인합니다.
-
-프롬프트 예:
-
-* &quot;지난 30일 동안 생성된 리드의 벌크 내보내기 만들기&quot;
-* &quot;내보내기 작업 xx의 상태 확인&quot;
+프로그램, 캠페인, 대상, 양식 및 보고에 대한 작업 중심 예제는 [프롬프트 예제](mcp-server-operations.md#prompt-examples)를 참조하십시오.
 
 ## 문제 해결
 
@@ -462,11 +407,11 @@ Adobe은 [!DNL Marketo] MCP 서버를 호스팅하고 공개 URL에 노출합니
 >
 >작업에 필요한 권한만 있는 [!DNL Marketo]의 전용 API 사용자를 사용하십시오. API 액세스를 위해 관리자 자격 증명을 재사용하지 마십시오.
 
-* **요청당 자격 증명** 클라이언트 ID, 클라이언트 암호, Munchkin ID 및 REST API 끝점은 각 요청과 함께 HTTP 헤더로 전송됩니다. 서버는 이러한 정보를 저장하거나 캐시하지 않습니다.
+* **요청당 자격 증명** 클라이언트 ID, 클라이언트 암호 및 Munchkin ID는 각 요청과 함께 HTTP 헤더로 전송됩니다. 서버가 고객 자격 증명을 유지하지 않습니다.
 * **다중 테넌트 격리** 각 요청은 자체 자격 증명 세트를 사용합니다. 데이터가 다른 사용자의 세션과 교차하지 않습니다.
 * **Munchkin ID 허용 목록** 서버는 승인된 [!DNL Marketo]개 인스턴스에 대한 요청만 허용합니다. 승인되지 않은 Munchkin ID를 사용하는 요청은 403 오류로 거부됩니다.
 * **API 속도 제한.** MCP 서버가 [!DNL Marketo] 인스턴스의 API 속도 제한을 상속합니다. 전용 API 사용자를 사용하여 할당량 소비를 추적하고 관리합니다.
-* **자격 증명을 버전 제어에서 벗어나게 합니다.** AI 도구에서 지원하는 경우 환경 변수 보간(`${MARKETO_CLIENT_SECRET}`)을 사용하므로 자격 증명이 저장소 파일의 일반 텍스트에 저장되지 않습니다.
+* **자격 증명을 버전 제어에서 벗어나게 합니다.** 클라이언트의 지원되는 비밀 처리 또는 환경 변수 구문을 사용합니다. 구문은 클라이언트마다 다르며 설치 명령의 셸 확장은 리터럴 자격 증명을 구성 파일에 저장할 수 있습니다. 개인 구성 파일과 저장소 파일을 보호합니다.
 
 ## 거버넌스 및 데이터 보존
 
