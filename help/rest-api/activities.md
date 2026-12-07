@@ -21,9 +21,9 @@ role_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
 workflow-type: tm+mt
-source-wordcount: '1740'
+source-wordcount: '1738'
 ht-degree: 0%
 ---
 # 활동
@@ -668,7 +668,15 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/delete.json
 
 입력 멤버는 활동 객체의 배열입니다. 한 번에 최대 300개의 활동 레코드를 제출할 수 있습니다.
 
-`leadId`, `activityDate`, `activityTypeId`, `primaryAttributeValue` 및 특성 멤버가 필요합니다. 특성 배열에는 기본이 아닌 특성이 포함되어야 합니다. 이름(필드 이름) 또는 apiName(API 이름) 중 하나와 설정할 값에 대한 값을 사용하여 지정합니다.
+각 입력 활동에는 다음 필드가 필요합니다.
+
+* `leadId`
+* `activityDate`
+* `activityTypeId`
+* `primaryAttributeValue`
+* `attributes`
+
+보조 특성을 설정하려면 `apiName`(특성의 API 이름) 및 `value`을(를) 사용하여 `attributes` 배열에 포함하십시오. 표시 이름 또는 `name` 필드가 아닌 `apiName`을(를) 사용합니다.
 
 ```http
 POST /rest/v1/activities/external.json
