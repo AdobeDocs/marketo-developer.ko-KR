@@ -61,7 +61,7 @@ API 전용 사용자의 경우 작업 영역별로 권한이 확인됩니다. AP
 | [조각 삭제](https://developer.adobe.com/marketo-apis/api/asset#operation/deleteContentUsingPOST_fragment) | 조각 작업 영역에서 Assets 읽기-쓰기 |
 | [조각 일괄 삭제](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkDeleteUsingPOST_fragment) | 각 조각의 작업 영역에서 Assets 읽기-쓰기 |
 | [사용된 조각 가져오기](https://developer.adobe.com/marketo-apis/api/asset#operation/getContentUsedByUsingPOST_fragment) | 읽기 전용 Assets 또는 읽기-쓰기 Assets |
-| ](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkUsedByUsingPOST_fragment)에서 사용하는 [조각 일괄 가져오기 | 읽기 전용 Assets 또는 읽기-쓰기 Assets |
+| [&#128279;](https://developer.adobe.com/marketo-apis/api/asset#operation/bulkUsedByUsingPOST_fragment)에서 사용하는 조각 일괄 가져오기 | 읽기 전용 Assets 또는 읽기-쓰기 Assets |
 
 요청이 `folderId`과(와) 함께 `workspaceId`을(를) 제공하면 `workspaceId`은(는) 해당 폴더의 작업 영역과 일치해야 합니다.
 
@@ -361,7 +361,7 @@ x-app-type: marketo
 
 ### 응답
 
-생성된 조각을 [조각 개체](#fragment-object)(ID ](#by-id)별 [과(와) 동일한 형식)로 반환합니다.
+생성된 조각을 [조각 개체](#fragment-object)(ID [&#128279;](#by-id)별 과(와) 동일한 형식)로 반환합니다.
 
 ## 업데이트
 
@@ -457,7 +457,7 @@ x-app-type: marketo
 
 ### 응답
 
-새 조각을 [조각 개체](#fragment-object)(ID ](#by-id)별 [과(와) 동일한 형식)로 반환합니다.
+새 조각을 [조각 개체](#fragment-object)(ID [&#128279;](#by-id)별 과(와) 동일한 형식)로 반환합니다.
 
 ## 삭제
 

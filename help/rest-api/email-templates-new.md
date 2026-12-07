@@ -343,7 +343,7 @@ x-app-type: marketo
 
 ### 응답
 
-만든 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(ID ](#by-id)별 [과(와) 동일한 형식)로 반환합니다.
+만든 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(ID [&#128279;](#by-id)별 과(와) 동일한 형식)로 반환합니다.
 
 ## 업데이트
 
@@ -401,7 +401,7 @@ x-app-type: marketo
 
 ### 응답
 
-전환 후 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(으)로 반환합니다(ID ](#by-id)별 [과(와) 동일한 형식).
+전환 후 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(으)로 반환합니다(ID [&#128279;](#by-id)별 과(와) 동일한 형식).
 
 ## 복제
 
@@ -433,7 +433,7 @@ x-app-type: marketo
 
 ### 응답
 
-새 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(ID ](#by-id)별 [과(와) 동일한 형식)로 반환합니다.
+새 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(ID [&#128279;](#by-id)별 과(와) 동일한 형식)로 반환합니다.
 
 ## 삭제
 
