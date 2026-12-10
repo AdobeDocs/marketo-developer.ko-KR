@@ -15,10 +15,10 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
+source-git-commit: 741b289cb5f7ee7fb3d3fe73730b56b86cd0d955
 workflow-type: tm+mt
-source-wordcount: '1390'
-ht-degree: 8%
+source-wordcount: '1435'
+ht-degree: 7%
 ---
 # 이메일 템플릿
 
@@ -26,7 +26,19 @@ ht-degree: 8%
 
 전체 API 스키마에 대해서는 [전자 메일 템플릿 끝점 참조](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New))를 참조하십시오.
 
-새 이메일 디자이너로 만든 이메일 템플릿은 v1 이메일 템플릿 끝점 응답에 나타날 수 있습니다(예: [이메일 템플릿 가져오기](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET)&#x200B;(`GET /rest/asset/v1/emailTemplates.json`)). 일부 필드가 null이거나 불완전할 수 있습니다. 전체 에셋 세부 정보는 이 문서의 끝점을 사용하십시오. 전자 메일 서식 파일을 나열하려면 [필터 끝점](#filter)(`GET /rest/asset/v2/emailtemplate/filter`)을 사용하세요.
+새 이메일 디자이너로 만든 이메일 템플릿은 v1 이메일 템플릿 끝점 응답에 나타납니다(예: [이메일 템플릿 가져오기](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET)&#x200B;(`GET /rest/asset/v1/emailTemplates.json`)). 일부 필드가 null이거나 불완전합니다. 전체 에셋 세부 정보는 이 문서의 끝점을 사용하십시오. 전자 메일 서식 파일을 나열하려면 [필터 끝점](#filter)(`GET /rest/asset/v2/emailtemplate/filter`)을 사용하세요.
+
+자산 `id`(예: `699d693f27db741b95231274`)이(가) 전자 메일 템플릿을 식별합니다. 경로 및 다음 필드에서 이 ID를 사용합니다.
+
+* `contentId`
+* `assetId`
+* `assetIds`
+
+템플릿의 Marketo ID가 `externalId`에 반환됩니다.
+
+## 요청 헤더
+
+요청을 인증하려면 `Authorization` 헤더에서 액세스 토큰을 보내십시오. 자세한 내용은 [인증](authentication.md)을 참조하세요. 요청에는 `marketo`(으)로 설정된 `x-app-type` 헤더도 필요합니다.
 
 전자 메일 템플릿은 자산 `id`(예: `699d693f27db741b95231274`)으로 식별됩니다. 경로 및 다음 필드에서 이 ID를 사용합니다.
 
@@ -343,7 +355,7 @@ x-app-type: marketo
 
 ### 응답
 
-만든 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(ID [&#128279;](#by-id)별 과(와) 동일한 형식)로 반환합니다.
+만든 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(ID ](#by-id)별 [과(와) 동일한 형식)로 반환합니다.
 
 ## 업데이트
 
@@ -401,7 +413,7 @@ x-app-type: marketo
 
 ### 응답
 
-전환 후 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(으)로 반환합니다(ID [&#128279;](#by-id)별 과(와) 동일한 형식).
+전환 후 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(으)로 반환합니다(ID ](#by-id)별 [과(와) 동일한 형식).
 
 ## 복제
 
@@ -433,7 +445,7 @@ x-app-type: marketo
 
 ### 응답
 
-새 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(ID [&#128279;](#by-id)별 과(와) 동일한 형식)로 반환합니다.
+새 전자 메일 템플릿을 [전자 메일 템플릿 개체](#email-template-object)(ID ](#by-id)별 [과(와) 동일한 형식)로 반환합니다.
 
 ## 삭제
 

@@ -12,18 +12,16 @@ role_v2:
 topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 3e6d310c5aec1a3435424fb122b71d825db5af0e
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
-source-wordcount: 1342
-ht-degree: 3%
-
+source-wordcount: '1501'
+ht-degree: 2%
 ---
-
 # 데이터 스트림
 
 >[!NOTE]
 >
->이제 데이터 스트림에 대한 현재 정보를 [데이터 스트림 사용](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams#)에서 찾을 수 있습니다.
+>현재 Adobe I/O Events 설정 지침은 [데이터 스트림 사용](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams)을 참조하십시오. 이 페이지의 뒷부분에서 직접 게재 설정은 Adobe I/O Events 등록과 별개입니다.
 >
 
 데이터 스트림은 대량의 Marketo Engage 데이터를 거의 실시간으로 외부 시스템에 제공합니다. 스트리밍된 데이터를 사용하여 시기 적절한 결정, 타겟팅된 캠페인, 외부 마케팅 프로세스 및 감사를 지원할 수 있습니다.
@@ -34,7 +32,13 @@ ht-degree: 3%
 - API 제한 경고를 줄입니다.
 - 대량 내보내기를 실행하지 않고 데이터를 전달합니다.
 
-데이터 스트림은 [Marketo Engage 성능 계층 패키지](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835)를 구입한 사용자가 사용할 수 있습니다.
+Adobe I/O Events의 경우 [Marketo 스트림 필수 구성 요소](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams-setting-up-ga-stream)에는 성능 또는 Ultimate 계층 패키지와 함께 IMS를 사용할 수 있는 Marketo Engage 구독이 필요합니다. Adobe Experience Cloud의 개발자 또는 시스템 관리 계정도 필요합니다. 자격 확인 및 지원 요청은 Adobe 담당자에게 문의하십시오.
+
+## Adobe I/O Events 시작
+
+Adobe Developer Console에서 잠재 고객 활동 이벤트를 등록하려면 [Marketo 잠재 고객 활동 데이터 스트림 설정](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-lead-activity-data-stream-setup)을 따르십시오.
+
+끝점 요구 사항에 대해서는 [Adobe I/O Events 웹후크](https://developer.adobe.com/events/docs/guides/)를 참조하십시오. 이 페이지의 뒷부분에서 직접 게재 구성은 Adobe I/O Events의 설정 절차가 아닙니다.
 
 ## 잠재 고객 활동 데이터 스트림 개요
 
@@ -44,10 +48,10 @@ ht-degree: 3%
 
 스트림에는 다음이 포함될 수 있습니다.
 
-1. 모든 리드 필드와 새로 생성된 리드에 대한 변경 사항.
-1. 모든 문서화된 잠재 고객 활동 유형.
-1. 삭제된 잠재 고객.
-1. 요청 시 모든 리드 사용자 정의 객체. 개별 사용자 정의 오브젝트는 선택할 수 없습니다.
+- 모든 리드 필드와 새로 생성된 리드에 대한 변경 사항.
+- 모든 문서화된 잠재 고객 활동 유형.
+- 삭제된 잠재 고객.
+- 요청 시 모든 리드 사용자 정의 객체. 개별 사용자 정의 오브젝트는 선택할 수 없습니다.
 
 일반적인 사용 사례는 다음과 같습니다.
 
@@ -187,9 +191,11 @@ Marketo 알림 센터는 이메일 주소로 알림을 보낼 수 있습니다. 
 
 다음 섹션에서는 각 스트림에서 데이터를 받는 데 필요한 구성에 대해 설명합니다. 각 스트림에는 엔드포인트 설정 및 통합 코드가 필요합니다.
 
-### 잠재 고객 활동 데이터 스트림
+### 잠재 고객 활동 데이터 스트림 직접 게재
 
-가망 고객 활동 스트림은 다음 서비스 특성을 사용하여 구독한 가망 고객 활동 이벤트를 보냅니다.
+이 섹션에서는 Adobe이 REST 끝점에 대한 게재를 구성하는 이전의 직접 게재 통합에 대해 설명합니다. Adobe I/O Events 등록의 경우 대신 [Adobe I/O Events 시작하기](#get-started-with-adobe-io-events)를 사용하십시오. 아래 서비스 특성 및 인증 옵션은 Adobe I/O Events이 아닌 직접 게재에 대해 설명합니다.
+
+직접 게재는 다음과 같은 서비스 특성을 사용하여 구독한 잠재 고객 활동 이벤트를 보냅니다.
 
 - 데이터는 기본적으로 2초마다 푸시됩니다.
 - 각 구독은 100~500개의 레코드 배치를 사용합니다.
@@ -198,7 +204,7 @@ Marketo 알림 센터는 이메일 주소로 알림을 보낼 수 있습니다. 
 
 가망 고객 활동 데이터 스트림을 구현하려면
 
-1. 공개 인터넷으로부터 JSON 본문이 있는 POST 요청을 수신할 수 있는 HTTP 끝점을 노출합니다. 활동 푸시 데이터 스트림 은 다음 사용자에게 요청을 보냅니다.
+1. 공개 인터넷으로부터 JSON 본문이 있는 POST 요청을 수신할 수 있는 HTTP 끝점을 노출합니다.
 1. Adobe에 다음 정보를 제공합니다.
    1. 구독용 Marketo Munchkin ID
    1. 1단계에서 끝점의 URL
