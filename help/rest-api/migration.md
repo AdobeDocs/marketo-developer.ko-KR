@@ -14,16 +14,16 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
 source-wordcount: '311'
 ht-degree: 0%
 ---
 # 리드 API 업데이트 가져오기
 
-2026년 9월 30일부터 대상 목록에 10,000개 이상의 잠재 고객이 포함된 경우 `listId` 매개 변수를 포함하는 [잠재 고객 활동 가져오기](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) 또는 [잠재 고객 변경 가져오기](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) 엔드포인트에 대한 호출이 실패합니다. 끝점은 대상 정적 목록에 레코드가 너무 많음을 나타내는 1003 오류 코드를 반환합니다.
+2027-03-15부터 대상 목록에 10,000개 이상의 잠재 고객이 포함된 경우 `listId` 매개 변수를 포함하는 [잠재 고객 활동 가져오기](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) 또는 [잠재 고객 변경 가져오기](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) 엔드포인트에 대한 호출이 실패합니다. 끝점은 대상 정적 목록에 레코드가 너무 많음을 나타내는 1003 오류 코드를 반환합니다.
 
-하나 이상의 최근 API 호출이 이 변경의 영향을 받습니다. 서비스 중단을 방지하려면 2026년 9월 30일까지 애플리케이션이 Marketo과 통합하는 방법을 업데이트해야 할 수 있습니다.
+하나 이상의 최근 API 호출이 이 변경의 영향을 받습니다. 서비스 중단을 방지하려면 2027-03-15년까지 애플리케이션이 Marketo과 통합하는 방법을 업데이트해야 할 수 있습니다.
 
 이러한 쿼리는 종종 잠재적 결과가 없는 검색을 만들거나 결과를 찾기 전에 시간을 초과합니다. 설정된 크기를 제한하면 쿼리 응답성이 향상되고 검색이 적시에 완료됩니다.
 

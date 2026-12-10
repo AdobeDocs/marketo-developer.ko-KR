@@ -34,10 +34,10 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: bb542198749449d8e6b3281e76c8624ad488141c
+source-git-commit: 65731bff35cc3480b29193e745d0d38096696787
 workflow-type: tm+mt
-source-wordcount: '2485'
-ht-degree: 0%
+source-wordcount: '2548'
+ht-degree: 1%
 ---
 
 # [!DNL Marketo Engage] MCP 서버
@@ -46,11 +46,9 @@ ht-degree: 0%
 
 AI 도구가 MCP 서버를 호출하면 서버는 해당 요청의 자격 증명을 사용하여 해당 REST API 호출을 실행합니다. 서버측 소프트웨어를 설치, 배포 또는 실행할 필요가 없습니다.
 
-Marketo AI 및 Marketo Engage MCP 서버로 데이터를 처리하는 방법에 대한 자세한 내용은 [데이터 정보](https://experienceleague.adobe.com/ko/docs/marketo/using/product-docs/marketo-ai/data-information) 페이지를 참조하십시오.
-
 >[!IMPORTANT]
 >
->MCP(Model Context Protocol)는 새로운 오픈 소스 표준이며 보안 또는 신뢰성 위험을 제시할 수 있습니다. Adobe MCP 서버 통합 및 관련 설명서는 어떠한 종류의 보증도 없이 &quot;있는 그대로&quot; 제공됩니다.
+>MCP(Model Context Protocol)는 새롭게 부상하고 있는 오픈소스 표준으로서 보안이나 신뢰성 위험을 제시하고 있다. Adobe MCP 서버 통합 및 관련 설명서는 어떠한 종류의 보증도 없이 &quot;있는 그대로&quot; 제공됩니다.
 >MCP 클라이언트 또는 서버를 Adobe 제품에 연결하는 것은 고객이 선택한 구성이며 고객은 MCP 통합의 보안 및 적합성을 평가할 책임이 있습니다. Adobe은 잘못된 구성, MCP 오용, 서드파티 구현의 취약점 또는 MCP 지원 워크플로우를 통해 수행된 의도하지 않은 작업으로 인해 발생하는 문제에 대해 책임을 지지 않습니다.
 >위험을 줄이기 위해 Adobe에서는 생산적인 사용을 시작하기 전에 샌드박스 환경에서 통합을 테스트하고, 이를 확인하거나 의존하기 전에 모든 MCP에서 시작한 작업과 응답을 주의 깊게 검토하고 확인하는 것을 권장합니다.
 
@@ -85,7 +83,7 @@ MCP의 범위를 이해하면 AI 도구를 연결하기 전에 기대치를 설�
 
 **MCP:**
 
-* AI 또는 머신 러닝 모델을 사용, 호스팅 또는 실행합니다. 모든 AI 처리는 MCP가 아닌 AI 도구에서 발생합니다
+* AI 또는 머신 러닝 모델을 사용, 호스팅 또는 실행합니다. AI 도구는 MCP가 아닌 모든 AI 처리를 수행합니다
 * 고객 데이터를 포함한 모든 데이터를 교육하거나 학습합니다.
 * 예측, 권장 사항 또는 의사 결정을 생성합니다. 의사 결정은 다운스트림 AI 도구 또는 사용자의 책임입니다
 * 자격 증명, 요청 데이터 또는 요청 간 세션 상태 저장 또는 유지
@@ -98,7 +96,7 @@ MCP 요청 및 응답에는 리드 수준 데이터와 개인 정보가 포함�
 * REST API 액세스가 활성화된 [!DNL Marketo] 인스턴스
 * Munchkin 계정 ID에 대해 MCP 액세스가 활성화됨
 * [!DNL Marketo] LaunchPoint에서 API 자격 증명을 만드는 관리자 액세스
-* 확장 가능한 HTTP 및 사용자 지정 요청 헤더 또는 아래에 설명된 클라우드 데스크톱 브리지를 지원하는 MCP 호환 AI 클라이언트
+* 확장 가능한 HTTP 및 사용자 지정 요청 헤더를 지원하는 MCP 호환 AI 클라이언트
 * MCP 서버 URL에 대한 네트워크 액세스: `https://marketo-mcp.adobe.io/mcp`
 
 ## Marketo 자격 증명 가져오기
@@ -134,35 +132,27 @@ MCP 요청 및 응답에는 리드 수준 데이터와 개인 정보가 포함�
 
 >[!TAB 클라우드 데스크톱]
 
-### 클라우드 데스크탑 {#claude-desktop}
+### 클라우드 데스크탑/웹 {#claude-desktop}
 
-클라우드 데스크톱에 연결하려면 [marketo-mcp-bridge.zip](assets/marketo-mcp-bridge.zip)을 다운로드하고 압축을 풉니다. `marketo-mcp-bridge.mjs`을(를) 알려진 위치에 넣고 아래 구성에서 절대 경로를 사용하십시오.
+클라우드는 호스팅된 MCP 서버에 직접 연결합니다. Node.js를 설치하거나 브리지를 다운로드하거나 `claude_desktop_config.json`을(를) 편집할 필요가 없습니다.
 
-또한 지원되는 LTS 버전의 Node.js가 컴퓨터에 설치되어 있어야 합니다. 브리지는 추가 npm 패키지가 필요하지 않습니다.
+1. **[!UICONTROL Customize]** > **[!UICONTROL Connectors]**(으)로 이동합니다.
+1. **[!UICONTROL Add]** > **[!UICONTROL Add custom connector]**&#x200B;을(를) 선택합니다.
+1. `https://marketo-mcp.adobe.io/mcp`을(를) 입력한 다음 **[!UICONTROL Continue]**&#x200B;을(를) 선택합니다.
+1. 커넥터 이름을 입력하고 로그인 방법에 대해 **[!UICONTROL No sign-in]**&#x200B;을(를) 선택하십시오.
+1. **[!UICONTROL Other options]**&#x200B;에서 **[!UICONTROL Add extra header]**&#x200B;을(를) 선택하고 Custom Header...로 스크롤한 다음 각 필수 헤더를 추가합니다.
 
-1. 클라우드 데스크탑을 엽니다.
-1. `claude_desktop_config.json` 열기 macOS에서 파일은 `~/Library/Application Support/Claude/`에 있습니다. Windows에서는 `%APPDATA%\Claude\`에 있습니다. 개발자 설정 메뉴가 있는 버전에서 **[!UICONTROL Settings]** > **[!UICONTROL Developer]** > **[!UICONTROL Edit Config]**&#x200B;을(를) 선택하여 엽니다.
-1. 기존 설정을 유지하면서 `mcpServers` 아래에 다음 항목을 추가하십시오. 경로 및 자격 증명 자리 표시자를 값으로 바꿉니다.
+   | Header | 값 |
+   | ------ | ----- |
+   | `X-Marketo-Client-Id` | 클라이언트 ID |
+   | `X-Marketo-Client-Secret` | 클라이언트 암호 |
+   | `X-Marketo-Munchkin-Id` | Munchkin 계정 ID |
 
-```json
-{
-  "mcpServers": {
-    "marketo-mcp": {
-      "command": "node",
-      "args": ["/path/to/marketo-bridge/marketo-mcp-bridge.mjs"],
-      "env": {
-        "MARKETO_MCP_PROD_CLIENT_ID": "<your-client-id>",
-        "MARKETO_MCP_PROD_CLIENT_SECRET": "<your-client-secret>",
-        "MARKETO_MCP_PROD_MUNCHKIN_ID": "<your-munchkin-id>"
-      }
-    }
-  }
-}
-```
+1. **[!UICONTROL Add]**&#x200B;를 선택합니다.
 
-1. 클라우드 데스크탑을 다시 시작합니다.
+팀 및 엔터프라이즈 플랜의 경우, 구성원이 해당 커넥터에 연결하려면 소유자 또는 권한 있는 관리자가 **[!UICONTROL Organization settings]** > **[!UICONTROL Connectors]** 아래에 커넥터를 추가해야 합니다. Claude가 사용자 정의 헤더 이름을 승인하지 않는 경우 Anthropic 지원 팀에 문의하여 승인을 요청하십시오.
 
-클라우드 데스크톱에서 Node.js를 찾을 수 없는 경우 `command`의 `node`을(를) Node.js 실행 파일에 대한 절대 경로로 바꾸십시오. 자세한 내용은 [로컬 MCP 서버에 연결](https://modelcontextprotocol.io/docs/develop/connect-local-servers){target="_blank"}을 참조하십시오.
+커넥터를 추가한 후 사용할 각 대화에 대해 채팅 작성기에서 커넥터를 활성화합니다. [클라우드의 원격 MCP 커넥터 도움말](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp){target="_blank"}을 참조하세요.
 
 >[!TAB 커서]
 
@@ -185,7 +175,7 @@ MCP 요청 및 응답에는 리드 수준 데이터와 개인 정보가 포함�
 }
 ```
 
-클라이언트의 MCP 설정에서 서버가 켜져 있는지 확인합니다. 자세한 내용은 [커서 MCP 구성](https://cursor.com/docs/context/mcp){target="_blank"}을 참조하세요.
+클라이언트의 MCP 설정에서 서버가 켜져 있는지 확인합니다. [커서의 MCP 도움말](https://docs.grok.com/build/agents-window/mcp){target="_blank"}을 참조하세요.
 
 >[!TAB 코드 CLI]
 
@@ -201,7 +191,7 @@ claude mcp add --transport http marketo \
   --header "X-Marketo-Munchkin-Id: YOUR-MUNCHKIN-ID"
 ```
 
-이 명령은 현재 프로젝트에 대한 서버와 사용자 계정을 추가합니다. 프로젝트 전체에서 사용할 수 있도록 하려면 `--scope user`을(를) 추가하십시오. 클라우드 코드에서 `/mcp`을(를) 실행하여 연결을 확인합니다. 자세한 내용은 [코드 MCP 구성](https://code.claude.com/docs/en/mcp){target="_blank"}을 참조하세요.
+이 명령은 현재 프로젝트에 대한 서버와 사용자 계정을 추가합니다. 프로젝트 전체에서 사용할 수 있도록 하려면 `--scope user`을(를) 추가하십시오. 클라우드 코드에서 연결을 확인하려면 `/mcp`을(를) 실행하십시오. [클라우드 코드의 MCP 도움말](https://code.claude.com/docs/en/mcp){target="_blank"}을 참조하세요.
 
 명령은 제공된 헤더 값을 클라이언트 구성에 저장합니다.
 
@@ -223,30 +213,13 @@ X-Marketo-Munchkin-Id = "MARKETO_MUNCHKIN_ID"
 
 Codex를 실행하는 프로세스의 환경에서 `MARKETO_CLIENT_ID`, `MARKETO_CLIENT_SECRET` 및 `MARKETO_MUNCHKIN_ID`을(를) 설정합니다. `env_http_headers`의 값은 자격 증명이 아닌 환경 변수 이름입니다.
 
-새 Codex 세션을 시작하고 `/mcp`을(를) 실행하여 연결을 확인하세요. 자세한 내용은 [Codex MCP 구성](https://developers.openai.com/codex/mcp){target="_blank"}을 참조하십시오.
+새 Codex 세션을 시작하고 `/mcp`을(를) 실행하여 연결을 확인하세요. [OpenAI의 Codex MCP 도움말](https://learn.chatgpt.com/docs/extend/mcp?surface=cli){target="_blank"}을 참조하십시오.
 
 >[!TAB Gemini CLI]
 
 ### Gemini CLI
 
-[!DNL Marketo Engage] MCP 서버를 Gemini CLI에 추가하려면 프로젝트 디렉터리의 `.gemini/settings.json` 또는 사용자 계정의 `~/.gemini/settings.json`에 다음 `mcpServers` 항목을 추가하십시오. 기존 설정을 유지하고 자격 증명 자리 표시자를 값으로 바꿉니다.
-
-```json
-{
-  "mcpServers": {
-    "marketo": {
-      "httpUrl": "https://marketo-mcp.adobe.io/mcp",
-      "headers": {
-        "X-Marketo-Client-Id": "YOUR-CLIENT-ID",
-        "X-Marketo-Client-Secret": "YOUR-CLIENT-SECRET",
-        "X-Marketo-Munchkin-Id": "YOUR-MUNCHKIN-ID"
-      }
-    }
-  }
-}
-```
-
-또는 셸 환경에서 `MARKETO_CLIENT_ID`, `MARKETO_CLIENT_SECRET` 및 `MARKETO_MUNCHKIN_ID`을(를) 설정하고 다음 명령을 실행합니다. 셸은 CLI가 사용자 구성에 헤더 값을 저장하기 전에 변수를 확장합니다.
+[!DNL Marketo Engage] MCP 서버를 사용자 구성에 추가하려면 셸 환경에서 `MARKETO_CLIENT_ID`, `MARKETO_CLIENT_SECRET` 및 `MARKETO_MUNCHKIN_ID`을(를) 설정합니다. 그런 다음 다음 다음 명령을 실행합니다.
 
 ```bash
 gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp \
@@ -257,13 +230,34 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
 
 저장된 헤더 값은 환경 변수 참조가 아닌 자격 증명입니다. 구성 파일을 보호하고 버전 제어에 커밋하지 않습니다.
 
-세션을 다시 시작하고 `/mcp`을(를) 실행하여 연결을 확인하십시오. 자세한 내용은 [Gemini CLI MCP 구성](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}을 참조하십시오.
+대신 하나의 프로젝트에 서버를 추가하려면 `-s user`을(를) 생략하고 프로젝트 디렉터리에서 명령을 실행합니다. 서버를 수동으로 구성하려면 `.gemini/settings.json` 또는 `~/.gemini/settings.json`의 `mcpServers` 아래에 동일한 서버 및 헤더 값을 추가하십시오.
+
+세션을 다시 시작하고 `/mcp`을(를) 실행하여 연결을 확인하십시오. [Gemini CLI의 MCP 도움말](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}을 참조하십시오.
 
 >[!TAB GitHub Copilot이 포함된  VS 코드]
 
 ### GitHub Copilot이 포함된 VS 코드 {#vscode}
 
-최신 버전의 VS 코드에 대해 휴대용 Copilot 구성을 사용하십시오. `~/.copilot/mcp-config.json`의 `mcpServers` 아래에 다음 항목을 추가하거나 `COPILOT_HOME`을(를) 설정한 경우 `$COPILOT_HOME/mcp-config.json`을(를) 추가합니다. 기존 서버 유지:
+안내가 있는 설정으로 Copilot에 서버를 추가하려면:
+
+1. Copilot 채팅 세션에서 Copilot 인터페이스를 선택합니다.
+1. **[!UICONTROL Chat: Open Customizations]**&#x200B;을(를) 실행한 다음 **[!UICONTROL MCP Servers]** > **[!UICONTROL Add Server]**&#x200B;을(를) 선택합니다.
+1. 서버 이름과 `https://marketo-mcp.adobe.io/mcp`을(를) 입력하십시오.
+1. **[!UICONTROL HTTP]**&#x200B;을(를) 선택하고 **[!UICONTROL Global]** > **[!UICONTROL Copilot Global]**&#x200B;을(를) 선택합니다.
+1. 다음 세 가지 필수 헤더를 추가합니다.
+
+   | Header | 값 |
+   | ------ | ----- |
+   | `X-Marketo-Client-Id` | `${MARKETO_CLIENT_ID}` |
+   | `X-Marketo-Client-Secret` | `${MARKETO_CLIENT_SECRET}` |
+   | `X-Marketo-Munchkin-Id` | `${MARKETO_MUNCHKIN_ID}` |
+
+1. VS 코드 또는 원격 호스트를 실행하는 환경에서 세 가지 환경 변수를 설정합니다.
+1. 구성을 저장하고 새 Copilot 세션을 시작합니다.
+
+서버 신뢰 프롬프트를 검토합니다. 그런 다음 Copilot에게 연결 확인을 위해 사용 가능한 [!DNL Marketo] 채널을 나열하도록 요청하십시오.
+
+안내 설정 없이 서버를 구성하려면 `~/.copilot/mcp-config.json`의 `mcpServers` 또는 `COPILOT_HOME`을(를) 설정한 경우 `$COPILOT_HOME/mcp-config.json`에 이 항목을 추가하십시오. 기존 서버 유지:
 
 ```json
 {
@@ -282,11 +276,7 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
 }
 ```
 
-VS 코드를 실행하는 환경 또는 서버에 연결하는 원격 호스트에서 세 개의 환경 변수를 설정합니다. 새 Copilot 세션을 시작하고 서버 신뢰 프롬프트를 검토합니다.
-
-가이드 설정을 대신 사용하려면 채팅 세션에서 Copilot 도구를 선택하고 **[!UICONTROL Chat: Open Customizations]**&#x200B;을(를) 실행한 다음 **[!UICONTROL MCP Servers]** > **[!UICONTROL Add Server]**&#x200B;을(를) 선택하십시오. 서버 URL을 입력하고 **[!UICONTROL Global]** > **[!UICONTROL Copilot Global]**&#x200B;을(를) 선택합니다. 그런 다음 저장된 구성에 헤더를 추가합니다.
-
-기본 Copilot 구성은 `mcpServers` 및 `${MARKETO_CLIENT_ID}` 참조를 사용합니다. `.vscode/mcp.json`과(와) 같은 편집기 관리 파일은 별도의 `servers` 형식과 `${env:MARKETO_CLIENT_ID}` 참조를 사용합니다. Copilot 하네스는 해당 파일을 직접 읽지 않습니다. 적합한 정의만 전달할 수 있습니다. 두 형식을 혼합하지 마십시오. 자세한 내용은 [VS 코드 MCP 구성](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}을(를) 참조하십시오.
+기본 Copilot 구성은 `mcpServers` 및 `${MARKETO_CLIENT_ID}` 참조를 사용합니다. `.vscode/mcp.json`과(와) 같은 편집기 관리 파일은 별도의 `servers` 형식과 `${env:MARKETO_CLIENT_ID}` 참조를 사용합니다. Copilot 구성은 이러한 파일을 직접 읽지 않습니다. 적합한 정의만 전달할 수 있습니다. 두 형식을 혼합하지 마십시오. [VS 코드의 MCP 구성 도움말](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}을 참조하세요.
 
 >[!TAB Copilot Studio]
 
@@ -336,13 +326,21 @@ securityDefinitions: {}
 security: []
 ```
 
-커넥터를 저장하거나 업데이트하고 Copilot Studio로 돌아가서 에이전트에 추가합니다. 연결을 만들고 메시지가 표시되면 세 개의 헤더 값을 제공합니다. OpenAPI 정의 및 에이전트 지침에 자격 증명을 사용하지 마십시오. 자세한 내용은 [기존 MCP 서버에 에이전트 연결](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent){target="_blank"}을 참조하십시오.
+커넥터를 저장하거나 업데이트한 다음 Copilot Studio로 돌아갑니다. 에이전트에 커넥터를 추가하고 커넥터의 **[!UICONTROL Inputs]** 섹션을 엽니다. 각 헤더를 입력으로 추가하고 연결 또는 제어된 Power Fx 표현식에서 해당 값을 제공합니다. OpenAPI 정의 및 에이전트 지침에 자격 증명을 포함하지 마십시오.
+
+기존 커넥터의 OpenAPI 정의를 업데이트하는 경우 해당 커넥터를 사용하는 각 에이전트에서 커넥터를 제거하고 다시 추가합니다. 변경 사항을 사용하려면 에이전트가 커넥터 입력을 새로 고쳐야 합니다.
+
+>[!IMPORTANT]
+>
+>Copilot Studio 사용자 지정 헤더 지원에서 `X-`(으)로 시작하는 헤더 이름을 전달하는 데 문제가 있습니다. 세 개의 정확한 Marketo 헤더 이름이 모두 서버에 도달하는지 확인합니다. 헤더가 전달되지 않으면 Microsoft 지원 센터에 문의하십시오. Marketo MCP 서버에는 이러한 이름이 필요하므로 헤더의 이름을 바꾸지 마십시오.
+
+[기존 MCP 서버에 에이전트를 연결하기 위한 Microsoft 도움말](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent){target="_blank"} 및 [Copilot Studio에서 MCP 커넥터에 사용자 지정 헤더 추가](https://microsoft.github.io/mcscatblog/posts/mcp-custom-headers/){target="_blank"}를 참조하십시오.
 
 >[!TAB 청소]
 
 ### 군침 {#glean}
 
-Glean을 [!DNL Marketo Engage] MCP 서버에 연결하려면 [Glean의 원격 MCP 설치 지침](https://docs.glean.com/administration/tools/connect-remote-mcp-servers-to-glean){target="_blank"}에 따라 `https://marketo-mcp.adobe.io/mcp`을(를) 추가하십시오. 먼저 **[!UICONTROL Connectors]** 카탈로그를 확인하십시오. 사용자 지정 서버나 목록에 없는 서버의 경우 **[!UICONTROL Admin console]** > **[!UICONTROL Platform]** > **[!UICONTROL Tools]** > **[!UICONTROL Import tools from MCP server]**&#x200B;을(를) 사용합니다.
+`https://marketo-mcp.adobe.io/mcp`을(를) 추가하려면 [Glean의 MCP 서버 설치 도움말](https://docs.glean.com/administration/tools/connect-remote-mcp-servers-to-glean){target="_blank"}을 따르십시오. 먼저 **[!UICONTROL Connectors]** 카탈로그를 확인하십시오. 사용자 지정 서버나 목록에 없는 서버의 경우 **[!UICONTROL Admin console]** > **[!UICONTROL Platform]** > **[!UICONTROL Tools]** > **[!UICONTROL Import tools from MCP server]**&#x200B;을(를) 사용합니다.
 
 [Glean 지원 팀은 아래의 사용자 지정 헤더를 구성해야 합니다](https://docs.glean.com/administration/tools/mcp-custom-headers){target="_blank"}. 지원 요청에 서버 이름, URL 및 필수 헤더 이름을 포함하고 자격 증명 값의 보안 처리를 조정합니다. 표준 API 키 연결만으로는 세 개의 헤더를 모두 제공하지 않습니다.
 
@@ -358,7 +356,7 @@ Glean이 헤더가 활성 상태인지 확인한 후 다른 사용자가 도구�
 
 ### 기타 도구 {#other-tools}
 
-Adobe은 [!DNL Marketo] MCP 서버를 호스팅하고 공개 URL에 노출합니다. 스트리밍 가능한 HTTP 전송을 통해 원격 서버를 지원하는 모든 MCP 클라이언트가 연결할 수 있습니다.
+Adobe은 [!DNL Marketo] MCP 서버를 호스팅하고 공개 URL에 노출합니다. 확장 가능한 HTTP 전송을 통해 원격 서버를 지원하는 모든 MCP 클라이언트가 연결됩니다.
 직접 원격 HTTP 연결을 지원하는 클라이언트에는 브리지 또는 로컬로 설치된 서버 소프트웨어가 필요하지 않습니다. 도구가 위에 나열되지 않으면 아래 연결 세부 정보를 사용하여 수동으로 구성하십시오.
 
 **연결 세부 정보:**
@@ -417,11 +415,11 @@ Adobe은 [!DNL Marketo] MCP 서버를 호스팅하고 공개 URL에 노출합니
 
 ### 자격 증명 처리
 
-* 고객 자격 증명은 서버측에서 지속되지 않으며 요청에 따라 클라이언트가 제공하므로 서비스 내에서 자격 증명 노출을 제한하는 데 도움이 됩니다.
+* 이 서비스는 고객 자격 증명을 지속하지 않으며 클라이언트가 요청마다 제공하므로 서비스 내에서 자격 증명 노출을 제한하는 데 도움이 됩니다.
 
 ### API 상호 작용 모델
 
-* 에이전트 사용: 에이전트는 MCP 서버를 사용하여 지원되는 Marketo API를 호출할 수 있습니다.
+* 에이전트 사용: 에이전트는 MCP 서버를 사용하여 지원되는 Marketo API를 호출합니다.
 * 인증 모델 정렬: 이 서비스는 Marketo API에 대해 문서화된 것과 동일한 외부 API 인증 모델을 사용합니다.
 
 ### 인증 및 권한 부여
@@ -433,7 +431,7 @@ Adobe은 [!DNL Marketo] MCP 서버를 호스팅하고 공개 URL에 노출합니
 
 * 보안 로깅: 구조화된 JSON 로그는 Fluent Bit를 통해 Splunk로 라우팅되며, 민감한 데이터 마스킹과 추가적인 필터링을 통해 규정 준수 요구 사항을 지원합니다.
 * 감사 지원: 서비스 가용성, 보안 관련 이벤트 및 운영 품질에 대한 지속적인 모니터링을 지원합니다.
-* 서버측 암호 저장 없음: 고객 자격 증명은 MCP 배포에 의해 저장되지 않으며 요청에 따라 클라이언트가 제공해야 합니다.
+* 서버측 비밀 저장소 없음: MCP 배포는 고객 자격 증명을 저장하지 않으며 클라이언트는 요청별로 제공해야 합니다.
 * 토큰 처리: 액세스 토큰은 수명이 짧고, 토큰 응답은 no-store로 표시되며, 토큰은 쿼리 문자열 전송이 아닌 표준 인증 메커니즘을 통해 수락됩니다.
 * 역할 기반 운영 액세스: 관리 배포 액세스는 Adobe 인프라 역할 및 그룹 기반 제어를 통해 제어되지만 데이터 평면 권한은 고객의 Marketo API 사용자 구성에서 상속됩니다.
 * 감사 및 가시성: 보안 로깅, 마스킹, 모니터링 및 경고 기능을 사용하여 조사, 서비스 상태 추적 및 운영 감독을 지원할 수 있습니다.
