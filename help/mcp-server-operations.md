@@ -219,4 +219,4 @@ Analytics 요청에 이러한 정의를 포함합니다.
 
 현재 필드 및 스마트 목록 수는 이전 상태를 설정하지 않습니다. 기록에 보존된 활동을 사용합니다. 정적 목록 이벤트는 스마트 목록 멤버십 내역을 설정하지 않으며 누락된 이벤트는 상호 작용이 발생하지 않았음을 증명하지 않습니다.
 
-[!DNL Marketo] AI 및 [!DNL Marketo Engage] MCP 서버로 데이터를 처리하는 방법에 대한 자세한 내용은 [데이터 정보](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information)를 참조하세요.
+[!DNL Marketo] AI 및 [!DNL Marketo Engage] MCP 서버로 데이터를 처리하는 방법에 대한 자세한 내용은 [데이터 정보](https://experienceleague.adobe.com/ko/docs/marketo/using/product-docs/marketo-ai/data-information)를 참조하세요.
